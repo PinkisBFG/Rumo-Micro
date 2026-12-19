@@ -1,0 +1,103 @@
+{
+  "tools": [
+    {
+      "name": "initramfs-virt",
+      "file": "initramfs-virt",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/releases/x86_64/netboot/initramfs-virt",
+      "bytes": 9145776,
+      "sha256": "6dde230b0e49d80c54337e2854d7cff6e8c9aa8cfa37588eaf9df4dd325a87a9"
+    },
+    {
+      "name": "qemu.exe",
+      "url": "https://qemu.weilnetz.de/w64/2026/qemu-w64-setup-20260811.exe",
+      "bytes": 206615928,
+      "sha256": "f98a8aeb5f7faea9765b6dee28316c266cd179d80354a2fed8e50176f9a2e59f"
+    }
+  ],
+  "apks": [
+    {
+      "name": "libcrypto3-3.5.10-r0.apk",
+      "file": "libcrypto3-3.5.10-r0.apk",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/libcrypto3-3.5.10-r0.apk",
+      "bytes": 1988200,
+      "sha256": "762d658b351f5854816a2586af41b0f260797359208c29bf211aabf592829ae9"
+    },
+    {
+      "name": "musl-1.2.5-r13.apk",
+      "file": "musl-1.2.5-r13.apk",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/musl-1.2.5-r13.apk",
+      "bytes": 412387,
+      "sha256": "359890bc7c4dc5fee7a85192de60a471c987e4664767288578beca60a44db2c8"
+    },
+    {
+      "name": "linux-virt-6.12.122-r0.apk",
+      "file": "linux-virt-6.12.122-r0.apk",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/linux-virt-6.12.122-r0.apk",
+      "bytes": 40814126,
+      "sha256": "b65dfdaf64aeb1fc9873d2d210d98052dc6c6f0a66c04f62951c50ae65839693"
+    },
+    {
+      "name": "btrfs-progs-6.14-r0.apk",
+      "file": "btrfs-progs-6.14-r0.apk",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/btrfs-progs-6.14-r0.apk",
+      "bytes": 833158,
+      "sha256": "71de0f7a56a29fd4cb8df8eb617dcbdbd646f4a15b6c8128676b24bbbb3815da"
+    },
+    {
+      "name": "zstd-libs-1.6.0-r1.apk",
+      "file": "zstd-libs-1.6.0-r1.apk",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/zstd-libs-1.6.0-r1.apk",
+      "bytes": 347800,
+      "sha256": "104620bbdad7095d3849b79c6b3acdff656c4699b83a6fba79adbe26e1cc65b6"
+    },
+    {
+      "name": "zlib-1.4-r0.apk",
+      "file": "zlib-1.4-r0.apk",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/zlib-1.4-r0.apk",
+      "bytes": 56274,
+      "sha256": "a271d6491037f7037010ac98b40f7d2b81c733f425b20294ee771b6ed7571038"
+    },
+    {
+      "name": "libuuid-2.41.6-r1.apk",
+      "file": "libuuid-2.41.6-r1.apk",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/libuuid-2.41.6-r1.apk",
+      "bytes": 14359,
+      "sha256": "eb8fa9e042b51443a6ac8c9fa4d1dca5a1a458c5f3980bffa5167f005f47a504"
+    },
+    {
+      "name": "eudev-libs-3.2.14-r5.apk",
+      "file": "eudev-libs-3.2.14-r5.apk",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/eudev-libs-3.2.14-r5.apk",
+      "bytes": 26485,
+      "sha256": "b17bd15ff244733c79c4d1fe426c005bf0a47c32227ab2964db3f9333a3e8852"
+    },
+    {
+      "name": "lzo-2.10-r5.apk",
+      "file": "lzo-2.10-r5.apk",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/lzo-2.10-r5.apk",
+      "bytes": 84543,
+      "sha256": "721aace6e87edc8a08c5ddfd56862082654b23e8b21caaf3e1f7437258e1b244"
+    },
+    {
+      "name": "libblkid-2.41.6-r1.apk",
+      "file": "libblkid-2.41.6-r1.apk",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/libblkid-2.41.6-r1.apk",
+      "bytes": 95287,
+      "sha256": "ab85cd837c906979c24e5a006a81789ae9715e6e913c421c71950bdf1450164c"
+    },
+    {
+      "name": "libeconf-0.6.3-r0.apk",
+      "file": "libeconf-0.6.3-r0.apk",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/libeconf-0.6.3-r0.apk",
+      "bytes": 24446,
+      "sha256": "fe4fbf324f84f7c8b475cfc708c5505aa630bced7b5f6289bf5ca36d9b587829"
+    }
+  ],
+  "startup_verifier": {
+    "name": "qemu-arm.apk",
+    "file": "qemu-arm.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/qemu-arm-10.0.0-r1.apk",
+    "bytes": 1607726,
+    "sha256": "42aa2cafb0932e1e944b335600d012a41d06befcf077e425dec649454b20ebd1"
+  }
+}

@@ -1,0 +1,30 @@
+blackbox	Black Box	Probe the edges to find hidden balls.	Найди скрытые шары лучами с краёв.
+bridges	Bridges	Join islands. Hold L to draw a bridge.	Соедини острова. Удерживай L для моста.
+cube	Cube	Roll the cube to paint all six faces.	Перекатывай куб и закрась все грани.
+dominosa	Dominosa	Use each pair of numbers exactly once.	Собери каждую пару чисел ровно один раз.
+fifteen	Fifteen	Slide the tiles into numerical order.	Расставь фишки по порядку.
+flip	Flip	Turn every tile black.	Сделай все клетки чёрными.
+flood	Flood	Fill the board from the top left.	Заполни поле одним цветом от левого угла.
+guess	Guess	Find the hidden colour sequence.	Угадай последовательность цветов.
+lightup	Light Up	Light every cell. Keep lamps apart.	Освети всё поле. Лампы не светят друг на друга.
+magnets	Magnets	Set the poles using the edge clues.	Расставь полюса по числам на краях.
+mines	Mines	Open safe cells with A. Flag mines with B.	A открывает клетку, B ставит флажок.
+mosaic	Mosaic	Numbers count shaded cells in a 3x3 area.	Число задаёт число тёмных клеток в зоне 3x3.
+net	Net	Rotate tiles to power the whole network.	Поворачивай узлы и подключи всю сеть.
+netslide	Netslide	Shift rows and columns to connect the grid.	Сдвигай ряды и столбцы, чтобы замкнуть сеть.
+palisade	Palisade	Divide into equal regions with L + arrows.	Раздели на равные области. L и стрелки.
+pattern	Pattern	Use the clues to reveal the picture.	Восстанови рисунок по числам.
+pearl	Pearl	Draw a loop. Turn at black pearls.	Замкни петлю с поворотами на чёрных точках.
+pegs	Pegs	Jump over pegs. Leave only one.	Перепрыгивай фишки, оставь одну.
+range	Range	Clues count visible white cells.	Числа показывают, сколько видно белых клеток.
+rect	Rectangles	Each number gives one rectangle's area.	Число задаёт площадь прямоугольника.
+samegame	Same Game	Remove groups of matching tiles.	Убирай группы одного цвета.
+signpost	Signpost	Link numbers by following the arrows.	Следуй стрелкам и соедини числа по порядку.
+singles	Singles	Hide repeats in each row and column.	Скрой повторы в строках и столбцах.
+sixteen	Sixteen	Shift whole rows to sort the tiles.	Сдвигай ряды и столбцы по порядку.
+slant	Slant	Draw diagonals without making loops.	Проведи диагонали без замкнутых петель.
+tents	Tents	Pitch one tent next to each tree.	Поставь по палатке возле каждого дерева.
+tracks	Tracks	Build a railway from A to B.	Проложи железную дорогу от A до B.
+twiddle	Twiddle	Rotate blocks of four to sort the tiles.	Вращай четвёрки и собери числа по порядку.
+unruly	Unruly	Balance both colours. No three in a row.	Цветов поровну. Нельзя три одинаковых подряд.
+untangle	Untangle	Move the dots to untangle the lines.	Разведи точки, чтобы линии не пересекались.
