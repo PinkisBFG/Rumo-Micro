@@ -12,7 +12,7 @@
 #define RM_PORTS RM_SYSTEMS
 #define RM_GROUPS (RM_SYSTEMS + 1)
 #define RM_MAX_PORTS 64
-#define RM_VERSION "0.2.16"
+#define RM_VERSION "1.0.0"
 #define RM_ICON_W 48
 #define RM_ICON_H 36
 

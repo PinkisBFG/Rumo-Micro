@@ -1,43 +1,75 @@
-# Rumo Micro
+# Rumo Micro 1.0.0
 
-Прошивка для **Powkiddy Q20 Mini** с экраном 320×240 и 32 МБ ОЗУ. Сборка 0.2.16 для проверки на консоли.
+**Linux firmware for the Powkiddy Q20 Mini** · 320 × 240 display · 32 MB RAM
 
-## Что изменилось
+Boot straight into a library you can use entirely with the handheld’s buttons. Open **Games & ports** to play one of 57 built-in titles, or bring your own cartridges as ROM files for eight classic systems. The launcher speaks English and Russian.
 
-- В «Играх и портах» теперь 57 пунктов. Добавлены 30 самостоятельных игр из [коллекции Саймона Тэтэма](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/). Они работают через нативную программу для ARM926 без эмулятора и ROM. Список и краткие правила есть в [games.tsv](games.tsv).
-- В верхней панели каждой темы отображается состояние питания. Молния означает подтверждённую драйвером зарядку. Вилка обозначает активное подключение USB или внешнее питание. Стрелка вверх появляется при устойчивом росте напряжения и сама по себе не подтверждает зарядку.
-- На Q20 Mini [драйвер батареи](https://github.com/MiyooCFW/kernel/blob/437e6d57f136f50678c2327cc9d6200b44df9a28/drivers/power/supply/miyoo-battery.c) обычно сообщает только напряжение. При питании от сетевого адаптера без передачи данных символ может отсутствовать. Знак ~ перед процентом означает оценку по напряжению. После включения берётся свежий замер.
+[Download the Q20 Mini image](https://github.com/PinkisBFG/Rumo-Micro/releases) · [Installation](#installation) · [Game library](GAMES.md) · [Controls](#controls) · [Build guide](BUILD.md)
 
-## Новые игры
+## Four ways to browse
 
-| Кнопка | Действие |
+| Luma · Dark settings | Chicago · Games & ports |
+| :---: | :---: |
+| ![Luma settings with a dark background and turquoise focus ring](luma.png) | ![Chicago library with six games in a classic desktop window](chicago.png) |
+| **Nitro · Puzzle selection** | **Aero · Console folders** |
+| ![Nitro’s two-column game picker on a striped background](nitro.png) | ![Aero with six example console folders and a blue glass background](aero.png) |
+
+*Launcher previews at native resolution. Aero shows a sample library. The image ships with empty ROM folders.*
+
+Each theme has its own icons, sounds and startup and shutdown screens. Luma and Nitro also have dark variants. To use your own wallpaper, copy a PNG, JPEG or BMP to `RumoMicro/wallpapers/` on the MAIN partition and open **Settings → Wallpaper**. Each theme remembers its own choice. Use 320 × 240 for a pixel-perfect fit. The limit is 640 × 480 and 2 MiB per file.
+
+## Installation
+
+> [!WARNING]
+> This image targets the **Powkiddy Q20 Mini**. Writing it erases the entire selected card. Back up your games, saves and settings first. Other models and board revisions have not been verified.
+
+1. Download **`Rumo-Micro-Q20-1.0.0.img.zip`** and the matching `-SHA256SUMS.txt` from [Releases](https://github.com/PinkisBFG/Rumo-Micro/releases). The source archives are for developers.
+2. Extract the ZIP. Check the SHA-256 of the `.img` against the matching line in the checksum file. On Windows, run `Get-FileHash .\Rumo-Micro-Q20-1.0.0.img -Algorithm SHA256` in PowerShell.
+3. Use a disk image writer to write the extracted `.img` to your microSD card. Check the destination by size and drive name before starting.
+4. Eject the card, insert it into the powered-off handheld and switch it on. The first boot expands **MAIN** to use the available space. Allow any automatic restart to finish.
+5. For a first game, choose **Games → Games & ports**. Try **Bridges**, **OpenTyrian** or either **Freedoom** campaign. Press **Y** on a title for its controls.
+
+### Where to put ROMs
+
+On the card, open **MAIN → roms**. On the running system this folder is `/mnt/roms`. Use Linux with Btrfs support, or USB file transfer if your board exposes it. Windows may show only BOOT. **Decline any prompt to format the other partitions.**
+
+| System | Folder | File types | Emulator |
+| --- | --- | --- | --- |
+| Game Boy | `GB` | `.gb` | Gambatte-DMS |
+| Game Boy Color | `GBC` | `.gbc` | Gambatte-DMS |
+| Nintendo Entertainment System | `NES` | `.nes` | RetroArch · QuickNES |
+| Master System | `SMS` | `.sms` | PicoDrive |
+| Game Gear | `GG` | `.gg` | PicoDrive |
+| Mega Drive / Genesis | `MD` | `.md`, `.gen` | PicoDrive |
+| Game Boy Advance | `GBA` | `.gba` | gpSP |
+| Super Nintendo | `SNES` | `.sfc`, `.smc` | DrPocketSNES |
+
+Run **Settings → Rescan games** after copying files. Use uncompressed ROMs for the best compatibility. No commercial ROMs or proprietary console BIOS files are bundled. gpSP uses an open BIOS replacement. QuickNES supports NES cartridges. Famicom Disk System images are excluded. Demanding GBA and SNES games may run below full speed.
+
+## Controls
+
+| In the launcher | Action |
 | --- | --- |
-| Крестовина | Перемещение |
-| A / B | Действия в игре |
-| X / Y | Отмена и повтор хода |
-| L / R + направление | Дополнительные действия в некоторых головоломках |
-| START | Пауза, краткие правила и меню партии |
-| SELECT | Сохранение и возврат в библиотеку |
+| D-pad · A · B | Move, open or go back |
+| L / R | Switch between Games, Favorites, Recent and Settings |
+| X / Y | Toggle a favorite or show the selected game’s information |
+| SELECT | Switch between tiles and a list inside a folder, Favorites or Recent |
+| START | Open Settings |
+| HOME or B at the top of Games | Open the power menu |
 
-Партия сохраняется в файле session.sav внутри каталога конкретной игры. Для новой партии нажми START в игре и ещё раз в меню. Левая дополнительная кнопка по-прежнему включает паузу с погашением экрана при удержании.
+List view wraps long titles. Use up and down for individual games and left and right for pages. The launcher remembers the view for each folder. Games can use different controls. See the [complete game library](GAMES.md) for examples and puzzle shortcuts.
 
-## Установка
+## Power and battery
 
-Используй архив Rumo-Micro-Q20-0.2.16.img.zip из релиза. Распакуй IMG и сверь SHA-256. Сохрани свои игры, настройки и сохранения до записи. Запись образа заменит содержимое выбранной карты. Выбирай только карту Q20 Mini. При первом запуске основной раздел расширяется. После завершения работы Linux переведи механический выключатель в OFF.
+- **Pause** by holding the left function button for about 0.2 seconds. Release it, then press it again, **A** or **START** to resume. The game pauses and the backlight turns off. The system still draws power.
+- **Idle dimming** starts after 30 seconds in the launcher. Press a button to restore brightness.
+- **Battery level** uses a fresh voltage reading at startup and smooths changes during play. A tilde (`~`) marks an estimate. A lightning bolt means the driver reports charging, a plug means external power or an active USB connection, and an up arrow means voltage is rising. A wall charger may provide power without a visible indicator.
+- **Shutdown** through **HOME → Power off**. Confirm and wait for Linux to finish, then move the physical switch to **OFF** to disconnect power.
 
-## Сборка и проверки
+## System and credits
 
-В этом репозитории хранятся восстановленные исходники лаунчера, новый порт, сценарии сборки и проверок. Основа системы, ядро, темы, старые порты и эмуляторы берутся из проверенного образа 0.2.15-battery-fix. Для пересборки нужен этот исходный IMG с SHA-256 `e5598b7acb788da4cdd8a480571e16eb583cf8c01f9740d05d85155c72665b96`. Результат проверки на ARM926 в QEMU не заменяет проверку на физической консоли.
+Rumo Micro uses the Q20 Mini board support from [MiyooCFW 2.0.0 beta2](https://github.com/TriForceX/MiyooCFW/tree/67298a0d2d6960aee62bfe66d753f9aff36bda3d), with Buildroot 2022.02.9, uClibc and Linux 5.15.141. Rumo provides the launcher, game session management, theme integration and first-boot storage setup.
 
-Для Windows x64 нужны Python 3.12, Zig 0.13.0 и 7-Zip. В примере папка work содержит исходный IMG с именем Rumo-Micro-Q20-0.2.15-battery-fix.img. Сборка работает с обычными файлами. Не указывай физические диски.
+[Simon Tatham’s Portable Puzzle Collection](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/) powers 30 native puzzles. Both [Freedoom](https://freedoom.github.io/) campaigns run through Chocolate Doom. The original Rumo code and artwork use the [MIT license](LICENSE). Games, emulators, fonts and system software retain their own licenses. See `RumoMicro/licenses/` and `RumoMicro/content-provenance.json` on MAIN for credits, source references and checksums.
 
-```powershell
-python -m pip install Pillow dissect.btrfs==1.10
-python prepare_tools.py work --seven "C:\Program Files\7-Zip\7z.exe"
-python build.py work
-python package.py work outputs
-```
-
-Версии и контрольные суммы загрузок указаны в build.py и image-tools.lock.json. Если адрес puzzles.tar.gz уже отдаёт другую версию, положи архив puzzles-20261129.8291b01 в work под именем puzzles.tar.gz. Код и значки головоломок распространяются по лицензии MIT. Копия лицензии входит в образ. Остальные компоненты сохраняют свои лицензии в RumoMicro/licenses.
-
-Сценарий package.py проверяет Btrfs и сверяет данные до раздела MAIN с базой. Затем запускает тесты интерфейса для x86 и ARM926 и проверяет генерацию полей, ввод, сохранение и загрузку 30 партий. Архив создаётся только при успешном завершении проверок.
+The [build guide](BUILD.md) covers the source package, automated checks and hardware testing limits. If you [report an issue](https://github.com/PinkisBFG/Rumo-Micro/issues), include your board revision if known, the game or theme and the steps that reproduce it.

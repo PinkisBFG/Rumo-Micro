@@ -4,7 +4,8 @@ import argparse, stat, gzip, json
 from image_guest import run, PRELUDE, read_cpio
 
 def verify(work, image):
-    script = PRELUDE + '''set -e
+    from build import VERSION
+    script = PRELUDE + f'RUMO_RELEASE={VERSION}\n' + '''set -e
 trap 'echo RUMO_STARTUP_EXIT:$?; poweroff -f' EXIT
 modprobe btrfs; modprobe nls_cp437; modprobe nls_ascii; modprobe vfat
 mkdir -p /m /boot /state-x86 /state-arm /tmp
@@ -19,6 +20,7 @@ done
 mount -t btrfs -o ro,rescue=nologreplay /dev/vda4 /m
 mount -t vfat -o ro,iocharset=ascii /dev/vda1 /boot
 test -f /boot/rumo-startup.bmp
+grep -F "Rumo Micro $RUMO_RELEASE / Powkiddy Q20 Mini" /boot/Rumo-README.txt
 /qemu-arm --version
 /platform-test-x86 /m/RumoMicro /m/roms /state-x86
 /qemu-arm -cpu arm926 /platform-test-arm /m/RumoMicro /m/roms /state-arm

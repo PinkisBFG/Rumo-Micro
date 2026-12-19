@@ -5,6 +5,8 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / 'src' if (HERE / 'src').is_dir() else HERE
+VERSION = next(line.split('"')[1] for line in (SRC/'micro.h').read_text().splitlines()
+               if line.startswith('#define RM_VERSION '))
 PUZZLES = 'puzzles-20261129.8291b01'
 PUZZLE_SHA = '6692bd2f089c92a7fa912c5c6de32a595d20eafe422cc130f027c0349192b7e1'
 STB_SHA = 'deb4f18c9ca21b751a1323019031c94c0bf5ca1d2929ef5913cc56f00aab6e91'
