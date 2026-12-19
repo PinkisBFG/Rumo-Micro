@@ -1,8 +1,8 @@
-# Games & ports
+# Rumo Micro · 57 games and ports for the Powkiddy Q20 Mini
 
 [Home](README.md) · [Launcher controls](README.md#controls) · [ROM folders](README.md#where-to-put-roms)
 
-The Q20 Mini image contains **57 playable entries**. Pick a game with the D-pad and press **A** to launch it. Press **Y** before launching for a control hint. Each Freedoom campaign has its own entry and save folder.
+Open **Games → Games & ports** to play the native games bundled with [Rumo Micro 1.0.0](https://github.com/PinkisBFG/Rumo-Micro/releases/tag/v1.0.0). No ROM collection is required. Pick a game with the D-pad and press **A** to launch it. Press **Y** before launching for a control hint. Each Freedoom campaign has its own entry and save folder.
 
 ## Action and adventure
 

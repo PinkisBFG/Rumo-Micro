@@ -1,10 +1,14 @@
-# Rumo Micro 1.0.0
+# Rumo Micro · Custom firmware for the Powkiddy Q20 Mini
 
-**Linux firmware for the Powkiddy Q20 Mini** · 320 × 240 display · 32 MB RAM
+**Rumo Micro** is a lightweight Linux custom firmware (CFW) for the **Powkiddy Q20 Mini**. Built on MiyooCFW, it boots straight into a button-driven launcher designed for the handheld’s 320 × 240 screen and 32 MB of RAM.
 
-Boot straight into a library you can use entirely with the handheld’s buttons. Open **Games & ports** to play one of 57 built-in titles, or bring your own cartridges as ROM files for eight classic systems. The launcher speaks English and Russian.
+[**Download the 1.0.0 microSD image**](https://github.com/PinkisBFG/Rumo-Micro/releases/download/v1.0.0/Rumo-Micro-Q20-1.0.0.img.zip) · [SHA-256 checksums](https://github.com/PinkisBFG/Rumo-Micro/releases/download/v1.0.0/Rumo-Micro-Q20-1.0.0-SHA256SUMS.txt) · [Release notes](https://github.com/PinkisBFG/Rumo-Micro/releases/tag/v1.0.0)
 
-[Download the Q20 Mini image](https://github.com/PinkisBFG/Rumo-Micro/releases) · [Installation](#installation) · [Game library](GAMES.md) · [Controls](#controls) · [Build guide](BUILD.md)
+- **Play straight away.** The [57 native games and ports](GAMES.md) include SuperTux, OpenTyrian, both Freedoom campaigns and 30 puzzles from Simon Tatham’s collection.
+- **Bring your own ROMs.** Play Game Boy, Game Boy Color, GBA, NES, SNES, Master System, Game Gear and Mega Drive / Genesis games. See the [ROM folders and emulators](#where-to-put-roms).
+- **Make it yours.** Choose from four themes, set a wallpaper for each and switch between English and Russian. Favorites, Recent and per-folder list views keep long game libraries manageable.
+
+[Installation](#installation) · [Themes](#four-ways-to-browse) · [Controls](#controls) · [Power and battery](#power-and-battery) · [FAQ](#powkiddy-q20-mini-faq) · [Build guide](BUILD.md)
 
 ## Four ways to browse
 
@@ -23,7 +27,7 @@ Each theme has its own icons, sounds and startup and shutdown screens. Luma and 
 > [!WARNING]
 > This image targets the **Powkiddy Q20 Mini**. Writing it erases the entire selected card. Back up your games, saves and settings first. Other models and board revisions have not been verified.
 
-1. Download **`Rumo-Micro-Q20-1.0.0.img.zip`** and the matching `-SHA256SUMS.txt` from [Releases](https://github.com/PinkisBFG/Rumo-Micro/releases). The source archives are for developers.
+1. Download [`Rumo-Micro-Q20-1.0.0.img.zip`](https://github.com/PinkisBFG/Rumo-Micro/releases/download/v1.0.0/Rumo-Micro-Q20-1.0.0.img.zip) and its [checksum file](https://github.com/PinkisBFG/Rumo-Micro/releases/download/v1.0.0/Rumo-Micro-Q20-1.0.0-SHA256SUMS.txt). The source archives are for developers.
 2. Extract the ZIP. Check the SHA-256 of the `.img` against the matching line in the checksum file. On Windows, run `Get-FileHash .\Rumo-Micro-Q20-1.0.0.img -Algorithm SHA256` in PowerShell.
 3. Use a disk image writer to write the extracted `.img` to your microSD card. Check the destination by size and drive name before starting.
 4. Eject the card, insert it into the powered-off handheld and switch it on. The first boot expands **MAIN** to use the available space. Allow any automatic restart to finish.
@@ -65,6 +69,24 @@ List view wraps long titles. Use up and down for individual games and left and r
 - **Idle dimming** starts after 30 seconds in the launcher. Press a button to restore brightness.
 - **Battery level** uses a fresh voltage reading at startup and smooths changes during play. A tilde (`~`) marks an estimate. A lightning bolt means the driver reports charging, a plug means external power or an active USB connection, and an up arrow means voltage is rising. A wall charger may provide power without a visible indicator.
 - **Shutdown** through **HOME → Power off**. Confirm and wait for Linux to finish, then move the physical switch to **OFF** to disconnect power.
+
+## Powkiddy Q20 Mini FAQ
+
+### Can I install Rumo Micro on a Powkiddy V90 or Q90?
+
+Version 1.0.0 is configured for the **Q20 Mini**. The V90, Q90 and other handhelds have no verified Rumo Micro image. Use a build intended for your exact model.
+
+### Why does Windows only show BOOT?
+
+The small BOOT partition holds startup files. Games and saves live on MAIN, which uses Btrfs. Open MAIN on Linux or use USB file transfer if your device supports it. Leave both partitions intact.
+
+### Why are there no console folders on first boot?
+
+Only systems with recognized games appear in the library. Copy a supported file to its [ROM folder](#where-to-put-roms) and choose **Settings → Rescan games**. The built-in games are under **Games → Games & ports**.
+
+### Do I need a Game Boy Advance BIOS?
+
+No separate BIOS file is required. The gpSP emulator uses an open BIOS replacement. Compatibility varies by game.
 
 ## System and credits
 

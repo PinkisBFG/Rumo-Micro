@@ -1,6 +1,6 @@
-# Building Rumo Micro 1.0.0
+# Building Rumo Micro 1.0.0 for the Powkiddy Q20 Mini
 
-[Home](README.md) · [Games & ports](GAMES.md) · [Release files](https://github.com/PinkisBFG/Rumo-Micro/releases)
+[Home](README.md) · [Games & ports](GAMES.md) · [Source archive with pinned dependencies](https://github.com/PinkisBFG/Rumo-Micro/releases/download/v1.0.0/Rumo-Micro-Q20-1.0.0-source.zip)
 
 ## What the sources cover
 
